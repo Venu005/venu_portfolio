@@ -38,24 +38,3 @@ export const XIcon = ({ className, size = 18 }: P) => (
     <path d="M4 4l16 16M20 4L4 20" />
   </svg>
 );
-export const Monitor = ({ className, size = 22 }: P) => (
-  <svg {...base(size)} className={className}>
-    <rect x="3" y="4" width="18" height="14" rx="2" />
-    <path d="M8 21h8M12 18v3" />
-  </svg>
-);
-export const Sparkle = ({ className, size = 22 }: P) => (
-  <svg {...base(size)} className={className}>
-    <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />
-  </svg>
-);
-export const Lines = ({ className, size = 22 }: P) => (
-  <svg {...base(size)} className={className}>
-    <path d="M4 6h16M4 12h16M4 18h10" />
-  </svg>
-);
-export const Rocket = ({ className, size = 22 }: P) => (
-  <svg {...base(size)} className={className}>
-    <path d="M5 19l4-4M14 4l6 6-8 8H6v-6z" />
-  </svg>
-);

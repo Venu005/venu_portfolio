@@ -41,6 +41,13 @@ const CALLOUTS: [string, string, string, string, number, number][] = [
   ["classic_laptop", "BACKEND", "Node · Nest · BullMQ", "#a78bfa", -330, 120],
   ["classic_laptop_stand", "INFRA", "AWS · Docker · Postgres", "#fb923c", 220, 130],
 ];
+// narrow screens: labels go above the lid and below the base so they never sit on the model (CSS px)
+const MOBILE_OFFSETS: [number, number][] = [
+  [-70, -105],
+  [40, -150],
+  [-60, 85],
+  [40, 95],
+];
 const EXPLODE_DIRS: Record<string, [number, number, number]> = {
   classic_laptop_stand: [0, -0.13, -0.16],
   classic_laptop: [0, -0.02, 0.05],
@@ -351,9 +358,10 @@ export default function Laptop3D({ className, mode = "hero", progress }: Props) 
         tmpBox.setFromObject(part.mesh).getCenter(tmpV).project(camera);
         const ax = ((tmpV.x + 1) / 2) * w;
         const ay = ((1 - tmpV.y) / 2) * h;
-        const ox = ox0 * sc;
-        const oy = oy0 * sc;
-        const ey = ay + oy;
+        const narrow = w < 640;
+        const ox = narrow ? MOBILE_OFFSETS[i][0] : ox0 * sc;
+        const oy = narrow ? MOBILE_OFFSETS[i][1] : oy0 * sc;
+        const ey = Math.min(h - 26, Math.max(22, ay + oy));
         // keep the label inside the canvas
         og.font = `600 ${sc < 0.6 ? 10 : 12}px ui-monospace, 'JetBrains Mono', monospace`;
         const tw = Math.max(og.measureText(title).width, og.measureText(stack).width * (sc < 0.6 ? 0.9 : 0.92)) + 12;

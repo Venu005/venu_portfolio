@@ -1,12 +1,31 @@
 "use client";
 import { useReveal } from "@/components/site/motion";
-import { Lines, Monitor, Rocket, Sparkle } from "@/components/site/icons";
 
 const SERVICES = [
-  { icon: Monitor, title: "Full-stack web apps", body: "Dashboards, SaaS and internal tools with Next.js, Node and Postgres." },
-  { icon: Sparkle, title: "AI & LLM features", body: "Chat over your data, RAG, agents, MCP servers and voice AI." },
-  { icon: Lines, title: "Backend & real-time", body: "APIs, queues and event-driven systems that stay fast under load." },
-  { icon: Rocket, title: "MVPs for startups", body: "A working, shippable product in weeks, built with founders." },
+  {
+    title: "Full-stack web apps",
+    body: "Dashboards, SaaS and internal tools with Next.js, Node and Postgres.",
+    stack: ["Next.js", "Nest.js", "Postgres"],
+    proof: "Agri Export Ops Platform",
+  },
+  {
+    title: "AI & LLM features",
+    body: "Chat over your data, RAG, agents, MCP servers and voice AI.",
+    stack: ["LangGraph", "RAG", "MCP"],
+    proof: "Ops chatbot, Expense MCP",
+  },
+  {
+    title: "Backend & real-time",
+    body: "APIs, queues and event-driven systems that stay fast under load.",
+    stack: ["BullMQ", "Redis", "LiveKit"],
+    proof: "AI Voice Interviewer",
+  },
+  {
+    title: "MVPs for startups",
+    body: "A working, shippable product in weeks, built with founders.",
+    stack: ["Scope", "Build", "Deploy"],
+    proof: "Resume Enhancer, ExamFlow",
+  },
 ];
 const STEPS = [
   { n: "01", title: "Discover", body: "A short call on goals and users." },
@@ -28,11 +47,25 @@ export default function Services() {
         to end.
       </p>
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {SERVICES.map(({ icon: Icon, title, body }) => (
-          <li key={title} data-reveal className="card p-6 transition hover:border-white/15">
-            <Icon className="text-accent" />
-            <h3 className="mt-5 font-semibold">{title}</h3>
-            <p className="mt-2 text-[14px] leading-relaxed text-muted">{body}</p>
+        {SERVICES.map((sv, i) => (
+          <li
+            key={sv.title}
+            data-reveal
+            className="card group relative flex flex-col overflow-hidden p-6 transition hover:border-white/15"
+          >
+            <span
+              aria-hidden
+              className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100"
+            />
+            <div className="flex items-baseline justify-between font-mono text-[11px] text-faint">
+              <span className="text-fg/80">0{i + 1}</span>
+              <span>{sv.stack.join(" · ")}</span>
+            </div>
+            <h3 className="mt-8 text-[17px] font-semibold tracking-tight">{sv.title}</h3>
+            <p className="mb-6 mt-2 text-[14px] leading-relaxed text-muted">{sv.body}</p>
+            <p className="mt-auto border-t border-line pt-4 font-mono text-[11px] leading-relaxed text-faint">
+              <span className="text-muted">Shipped:</span> {sv.proof}
+            </p>
           </li>
         ))}
       </ul>

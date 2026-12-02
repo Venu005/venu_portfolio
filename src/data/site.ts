@@ -8,7 +8,7 @@ export const profile = {
   company: "Heizen",
   location: "Hyderabad, India · IST (UTC+5:30)",
   email: "venusaiyalamanchili@gmail.com",
-  resume: "https://drive.google.com/file/d/1fvA8rxYiz1GSr7_Vd8w1gS2D5MC-ugqv/view?usp=sharing",
+  resume: "https://drive.google.com/file/d/1auKmrEXdceAuZxPE7VYtkyKkXUNAaSV7/view",
   // Hero: background-removed portrait (transparent PNG/WebP) rendered in 3D with the helmet.
   heroCutout: "/me/hero-cutout.webp",
   heroCutoutAspect: 1766 / 1448,
