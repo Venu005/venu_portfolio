@@ -24,7 +24,7 @@ const SERVICES = [
     title: "MVPs for startups",
     body: "A working, shippable product in weeks, built with founders.",
     stack: ["Scope", "Build", "Deploy"],
-    proof: "Resume Enhancer, ExamFlow",
+    proof: "AI Resume Enhancer",
   },
 ];
 const STEPS = [
@@ -47,7 +47,7 @@ export default function Services() {
         to end.
       </p>
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {SERVICES.map((sv, i) => (
+        {SERVICES.map((sv) => (
           <li
             key={sv.title}
             data-reveal
@@ -57,10 +57,7 @@ export default function Services() {
               aria-hidden
               className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100"
             />
-            <div className="flex items-baseline justify-between font-mono text-[11px] text-faint">
-              <span className="text-fg/80">0{i + 1}</span>
-              <span>{sv.stack.join(" · ")}</span>
-            </div>
+            <p className="font-mono text-[11px] text-faint">{sv.stack.join(" · ")}</p>
             <h3 className="mt-8 text-[17px] font-semibold tracking-tight">{sv.title}</h3>
             <p className="mb-6 mt-2 text-[14px] leading-relaxed text-muted">{sv.body}</p>
             <p className="mt-auto border-t border-line pt-4 font-mono text-[11px] leading-relaxed text-faint">
@@ -69,15 +66,28 @@ export default function Services() {
           </li>
         ))}
       </ul>
-      <ol className="mt-12 grid gap-6 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
-        {STEPS.map((s) => (
-          <li key={s.n} data-reveal>
-            <p className="font-mono text-[12px] text-accent">{s.n}</p>
-            <p className="mt-2 font-semibold">{s.title}</p>
-            <p className="mt-1 text-[14px] text-muted">{s.body}</p>
-          </li>
-        ))}
-      </ol>
+      <div className="mt-20">
+        <p data-reveal className="label">How we&apos;d work</p>
+        <ol className="relative mt-8 grid gap-8 md:grid-cols-4 md:gap-6">
+          {/* connecting line: vertical on mobile, horizontal on desktop */}
+          <span aria-hidden className="absolute bottom-2 left-[5px] top-2 w-px bg-line md:bottom-auto md:left-0 md:right-0 md:top-[5px] md:h-px md:w-auto" />
+          {STEPS.map((st, i) => (
+            <li key={st.n} data-reveal className="relative pl-8 md:pl-0 md:pt-8">
+              <span
+                aria-hidden
+                className={`absolute left-0 top-1 h-[11px] w-[11px] rounded-full border md:top-0 ${
+                  i === 0 ? "border-accent bg-accent" : "border-white/25 bg-base"
+                }`}
+              />
+              <p className="font-semibold">
+                {st.title}
+                <span className="ml-2 font-mono text-[11px] font-normal text-faint">step {i + 1}</span>
+              </p>
+              <p className="mt-1 text-[14px] text-muted">{st.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
