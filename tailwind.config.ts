@@ -19,20 +19,17 @@ const config = {
     },
     extend: {
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        script: ["var(--font-script)", "cursive"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
-        ink: "#111112",
-        olive: "#282c20",
-        moss: "#343a26",
-        cream: "#f4f4ed",
-        lime: "#d2ff00",
-        leaf: "#b2c73a",
-        sage: "#b4b8a5",
-        stone: "#535450",
+        // dark, minimal palette
+        base: "#0a0a0b",
+        surface: "#111214",
+        elevated: "#17181b",
+        line: "rgba(255,255,255,0.08)",
+        fg: "#ededef",
+        faint: "#62666e",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -51,11 +48,11 @@ const config = {
           foreground: "hsl(var(--destructive-foreground))",
         },
         muted: {
-          DEFAULT: "hsl(var(--muted))",
+          DEFAULT: "#9a9ea6",
           foreground: "hsl(var(--muted-foreground))",
         },
         accent: {
-          DEFAULT: "hsl(var(--accent))",
+          DEFAULT: "#d2ff00",
           foreground: "hsl(var(--accent-foreground))",
         },
         popover: {

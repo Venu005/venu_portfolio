@@ -42,10 +42,10 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "4–6", unit: "wks", label: "To ship an enterprise supply chain platform, against an 8-week plan" },
-  { value: "90", unit: "%", label: "Cut in 200+ hrs/week of manual data collation" },
-  { value: "<120", unit: "ms", label: "API responses with 30–120s LLM jobs queued in the background" },
-  { value: "800", unit: "+", label: "DSA problems solved · LeetCode Knight" },
+  { value: "4–6", unit: "wks", label: "to ship an enterprise platform planned for 8" },
+  { value: "90", unit: "%", label: "less manual data collation for ops teams" },
+  { value: "<120", unit: "ms", label: "API responses with heavy LLM jobs queued" },
+  { value: "800", unit: "+", label: "DSA problems · LeetCode Knight" },
 ];
 
 export type Role = {

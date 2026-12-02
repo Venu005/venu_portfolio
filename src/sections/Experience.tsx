@@ -1,93 +1,66 @@
 "use client";
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
-import { Plus } from "lucide-react";
-import { experience } from "@/data/site";
-import { FadeUp, Wipe } from "@/components/site/Reveal";
-import { cn } from "@/lib/utils";
+import { profile } from "@/data/site";
+import { useReveal } from "@/components/site/motion";
+import { Arrow } from "@/components/site/icons";
+
+const ROLES = [
+  {
+    date: "Apr 2026 — Now",
+    title: "Software Engineer",
+    company: "Heizen",
+    body: "Built a supply-chain visibility and OTIF analytics platform for a large agri-export business. Digitised 21 manual touchpoints into 23 tracked stage gates, cutting status lag from 48–72 hours to under a minute, and shipped an AI chatbot that answers voice and text questions over operations data.",
+    stack: ["Next.js", "Nest.js", "PostgreSQL", "LangGraph", "AWS"],
+  },
+  {
+    date: "Sep 2025 — Mar 2026",
+    title: "Associate Software Engineer",
+    company: "Heizen",
+    body: "Engineered an AI voice interview platform on LiveKit WebRTC and ElevenLabs, moving 30–120s LLM jobs onto BullMQ queues to keep APIs under 120 ms. Built a GitHub code-review bot that writes line-level comments with 87% accuracy.",
+    stack: ["LiveKit", "BullMQ", "Redis", "Probot"],
+  },
+  {
+    date: "May — Aug 2025",
+    title: "Software Development Intern",
+    company: "Kuteeram Tech",
+    body: "Scaled inventory management across 28+ districts and cut location-based seller search time by 60% with MongoDB geospatial indexing. Wrote 35+ REST APIs on Docker and Kafka.",
+    stack: ["Node.js", "MongoDB", "Kafka"],
+  },
+];
 
 export default function Experience() {
-  const [open, setOpen] = useState(0);
+  const ref = useReveal<HTMLElement>();
   return (
-    <section id="experience" className="bg-olive py-24 sm:py-32">
-      <div className="container-x">
-        <div className="flex items-center justify-between border-b border-cream/15 pb-4">
-          <span className="eyebrow text-cream/60"><Wipe>Experience</Wipe></span>
-          <span className="eyebrow text-cream/60">2025 — Now</span>
-        </div>
-        <FadeUp>
-          <h2 className="mt-10 font-display text-[16vw] font-black uppercase leading-[0.82] text-cream sm:text-[10vw]">
-            On the <span className="font-serif font-normal text-leaf">clock</span>
-          </h2>
-        </FadeUp>
-
-        <ul className="mt-12 border-t border-cream/15">
-          {experience.map((r, i) => {
-            const isOpen = open === i;
-            return (
-              <li key={r.title} className="border-b border-cream/15">
-                <button
-                  onClick={() => setOpen(isOpen ? -1 : i)}
-                  aria-expanded={isOpen}
-                  className="group grid w-full grid-cols-[1fr_auto] items-center gap-4 py-7 text-left sm:grid-cols-[140px_1fr_1fr_auto] sm:gap-8 sm:py-9"
-                >
-                  <span className="eyebrow hidden text-cream/50 sm:block">{r.period.split(" — ")[0]}</span>
-                  <span>
-                    <span className="display block text-4xl text-cream transition-colors group-hover:text-lime sm:text-6xl">{r.company}</span>
-                    <span className="mt-2 block text-sm text-cream/50 sm:hidden">{r.period}</span>
-                  </span>
-                  <span className="hidden font-serif text-3xl text-leaf sm:block">{r.title}</span>
-                  <span
-                    className={cn(
-                      "grid h-11 w-11 place-items-center rounded-full border border-cream/25 transition-all duration-500",
-                      isOpen ? "rotate-45 border-lime bg-lime text-ink" : "text-cream group-hover:border-lime"
-                    )}
-                  >
-                    <Plus className="h-5 w-5" />
-                  </span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div className="grid gap-8 pb-10 sm:grid-cols-[140px_1fr_1fr_44px] sm:gap-8">
-                        <div className="hidden sm:block" />
-                        <div>
-                          <p className="text-cream sm:hidden">{r.title}</p>
-                          <p className="font-serif text-3xl leading-tight text-lime">{r.summary}</p>
-                          <div className="mt-6 flex flex-wrap gap-2">
-                            {r.stack.map((s) => (
-                              <span key={s} className="chip border-cream/20 text-cream/80">
-                                {s}
-                              </span>
-                            ))}
-                          </div>
-                          <p className="eyebrow mt-6 text-cream/50">
-                            {r.period} · {r.mode}
-                          </p>
-                        </div>
-                        <ul className="space-y-4 text-cream/75">
-                          {r.points.map((p) => (
-                            <li key={p} className="flex gap-3 leading-relaxed">
-                              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />
-                              {p}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+    <section id="experience" ref={ref} className="container-x py-24 sm:py-32">
+      <p data-reveal className="label">02 — Experience</p>
+      <ol className="mt-8 divide-y divide-line border-y border-line">
+        {ROLES.map((r) => (
+          <li key={r.date} data-reveal className="group grid gap-3 py-8 sm:grid-cols-[160px_1fr] sm:gap-8">
+            <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-faint sm:pt-1">{r.date}</p>
+            <div>
+              <h3 className="text-lg font-semibold tracking-tight">
+                {r.title} <span className="text-faint">·</span> <span className="text-muted">{r.company}</span>
+              </h3>
+              <p className="mt-2.5 max-w-3xl text-[15px] leading-relaxed text-muted">{r.body}</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {r.stack.map((s) => (
+                  <li key={s} className="chip">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <a
+        data-reveal
+        href={profile.resume}
+        target="_blank"
+        rel="noreferrer"
+        className="group mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-fg"
+      >
+        View full résumé <Arrow className="transition-transform group-hover:translate-x-1" />
+      </a>
     </section>
   );
 }
