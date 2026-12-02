@@ -4,6 +4,13 @@ import { profile } from "@/data/site";
 import { useReveal } from "@/components/site/motion";
 import { Arrow } from "@/components/site/icons";
 
+const NEXT = [
+  "I reply within a day with a few questions.",
+  "A short call on your goals and users.",
+  "Clear scope and milestones, agreed up front.",
+  "Weekly demos on a live URL, then we ship.",
+];
+
 export default function Contact() {
   const ref = useReveal<HTMLElement>();
   const [name, setName] = useState("");
@@ -21,11 +28,11 @@ export default function Contact() {
   return (
     <section id="contact" ref={ref} className="container-x py-24 sm:py-32">
       <p data-reveal className="label">05 — Contact</p>
-      <div data-reveal className="card mt-6 grid gap-10 p-6 sm:p-10 lg:grid-cols-2 lg:gap-16">
+      <div data-reveal className="card mt-6 grid gap-10 p-6 sm:p-10 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-10">
         <div>
           <h2 className="text-[clamp(2rem,4.5vw,3rem)] font-semibold leading-[1.05] tracking-[-0.03em]">Let&apos;s build something.</h2>
           <p className="mt-4 max-w-md text-[16px] leading-relaxed text-muted">
-            Tell me what you&apos;re working on. I usually reply within a day with questions and a rough plan.
+            Tell me what you&apos;re working on, even if it&apos;s only a rough idea.
           </p>
           <a
             href={`mailto:${profile.email}`}
@@ -34,7 +41,7 @@ export default function Contact() {
             {profile.email}
           </a>
         </div>
-        <form onSubmit={submit} className="flex flex-col gap-4">
+        <form onSubmit={submit} className="flex flex-col gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <label className="flex flex-col gap-2">
             <span className="label">Name</span>
             <input value={name} onChange={(e) => setName(e.target.value)} className={field} placeholder="Your name" autoComplete="name" />
@@ -54,6 +61,17 @@ export default function Contact() {
             Send enquiry <Arrow />
           </button>
         </form>
+        <div className="border-t border-line pt-6 lg:col-start-1 lg:row-start-2">
+          <p className="label">What happens next</p>
+          <ol className="mt-4 space-y-3">
+            {NEXT.map((step, i) => (
+              <li key={step} className="flex gap-4 text-[15px]">
+                <span className="w-5 shrink-0 pt-px font-mono text-[12px] leading-6 text-faint">{i + 1}</span>
+                <span className="leading-6 text-muted">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
